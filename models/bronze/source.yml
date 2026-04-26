@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: acmemart
+    schema: bronze
+    tables:
+      - name: transactiona_records

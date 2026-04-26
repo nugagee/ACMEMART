@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fct_transactions
+    description: "Fact table of all transactions. One row per transaction. Sourced from stg_transactions."
+    columns:
+      - name: transaction_id
+        description: "Primary key. Unique identifier per transaction."
+        data_tests:
+          - unique
+          - not_null
+      - name: store_id
+        description: "Foreign key to the store where the transaction occurred."
+        data_tests:
+          - not_null
+      - name: product_id
+        description: "Foreign key to the product sold."
+        data_tests:
+          - not_null
+      - name: customer_id
+        description: "Foreign key to the customer."
+        data_tests:
+          - not_null
+      - name: total_amount
+        description: "Total transaction value in local currency."
+        data_tests:
+          - not_null
+      - name: payment_method
+        description: "Normalised payment method in uppercase e.g. CASH, CARD."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - CASH
+                  - CARD
+                  - ONLINE
+                  - MOBILE
+
+  - name: dim_products
+    description: "Dimension table of unique products derived from transaction records."
+    columns:
+      - name: product_id
+        description: "Primary key. Unique product identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: "Name of the product."
+        data_tests:
+          - not_null
+      - name: category
+        description: "Product category grouping."
+        data_tests:
+          - not_null
+
+  - name: agg_revenue_by_store
+    description: "Monthly revenue aggregated by store. One row per store per month."
+    columns:
+      - name: store_id
+        data_tests:
+          - not_null
+      - name: revenue_month
+        description: "First day of the month for the aggregation period."
+        data_tests:
+          - not_null
+      - name: total_revenue
+        description: "Sum of total_amount for the store in the given month."
+        data_tests:
+          - not_null

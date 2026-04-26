@@ -1,0 +1,22 @@
+models:
+  - name: stg_transactions
+    description: "Cleaned and typed transactions from the bronze layer."
+    columns:
+      - name: transaction_id
+        description: "Primary key - unique per transaction."
+        data_tests:
+          - unique
+          - not_null
+      - name: total_amount
+        description: "Transaction value in the original currency."
+        data_tests:
+          - not_null
+      - name: payment_method
+        description: "Normalised to uppercase: CASH, TRANSFER, CARD."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - CASH
+                  - TRANSFER
+                  - CARD
